@@ -1,0 +1,103 @@
+:root {
+  --bg: #09090b; /* Sophisticated deep obsidian base */
+  --bg2: #121214; /* Deep graphite charcoal secondary */
+  --surface: #18181b; /* Sleek slate surface card */
+  --white: #fafafa;
+  --gray: #a1a1aa;
+  --gray-dark: #27272a;
+  --line: rgba(255, 255, 255, 0.04); /* Subtly elegant minimalist boundaries */
+  --line-strong: rgba(255, 255, 255, 0.08);
+  --glow: rgba(255, 255, 255, 0.01);
+  --teal: #ffffff; /* Redefined to crisp white for seamless premium styling */
+  --teal-glow: rgba(255, 255, 255, 0.08);
+  --purple: #d4d4d8; /* Redefined to clean warm silver for soft highlights */
+  --purple-glow: rgba(255, 255, 255, 0.04);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--white);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── INTERACTIVE NOISE LAYER ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-dark);
+  border: 2px solid var(--bg);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray);
+}
+
+/* Utilities for visual fidelity */
+.glow-text {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.serif-text {
+  font-family: var(--font-instrument-serif), serif;
+  font-style: italic;
+}
+
+/* Custom animation defaults */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
